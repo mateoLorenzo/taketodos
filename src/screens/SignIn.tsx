@@ -1,11 +1,11 @@
-import { Button, Input } from "@/src/ui";
+import colors from "@/src/theme/colors";
+import { Button, Input, Text } from "@/src/ui";
 import React, { useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -64,8 +64,10 @@ export default function SignIn() {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.header}>
-            <Text style={styles.title}>Welcome back</Text>
-            <Text style={styles.subtitle}>Sign in to continue</Text>
+            <Text variant="title" style={styles.title}>
+              Welcome back
+            </Text>
+            <Text variant="subtitle">Sign in to continue</Text>
           </View>
 
           <View style={styles.form}>
@@ -117,7 +119,7 @@ export default function SignIn() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: colors.background.main,
   },
   container: {
     flex: 1,
@@ -132,15 +134,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 34,
-    fontWeight: "700",
-    color: "#000",
-    marginBottom: 8,
+    marginBottom: 5,
     letterSpacing: -0.5,
-  },
-  subtitle: {
-    fontSize: 17,
-    color: "#666",
-    fontWeight: "400",
   },
   form: {
     width: "100%",

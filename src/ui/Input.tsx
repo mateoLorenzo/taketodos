@@ -1,9 +1,10 @@
+import colors from "@/src/theme/colors";
+import { Text } from "@/src/ui";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import {
   Pressable,
   StyleSheet,
-  Text,
   TextInput,
   TextInputProps,
   View,
@@ -39,14 +40,16 @@ export const Input = ({
       <Ionicons
         name={showPassword ? "eye-outline" : "eye-off-outline"}
         size={22}
-        color="#666"
+        color={colors.input.placeholder}
       />
     </Pressable>
   );
 
   return (
     <View style={[styles.container, containerStyle]}>
-      <Text style={styles.label}>{label}</Text>
+      <Text variant="label" style={styles.label}>
+        {label}
+      </Text>
       <View style={styles.inputContainer}>
         <TextInput
           style={[
@@ -55,7 +58,7 @@ export const Input = ({
             error && styles.inputError,
             isPassword ? styles.inputWithRightElement : null,
           ]}
-          placeholderTextColor="#999"
+          placeholderTextColor={colors.input.placeholder}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           secureTextEntry={actualSecureTextEntry}
@@ -76,8 +79,6 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 17,
-    fontWeight: "400",
-    color: "#000",
     marginBottom: 8,
   },
   inputContainer: {
@@ -86,21 +87,21 @@ const styles = StyleSheet.create({
   input: {
     height: 56,
     borderRadius: 16,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: colors.input.background,
     paddingHorizontal: 20,
     fontSize: 16,
-    color: "#000",
+    color: colors.input.text,
     borderWidth: 1,
-    borderColor: "#C8C8C8",
+    borderColor: colors.input.unfocusBorder,
   },
   inputWithRightElement: {
     paddingRight: 52,
   },
   inputFocused: {
-    borderColor: "#000",
+    borderColor: colors.input.focusBorder,
   },
   inputError: {
-    borderColor: "#ff3b30",
+    borderColor: colors.text.error,
   },
   rightElementContainer: {
     position: "absolute",
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 14,
-    color: "#ff3b30",
+    color: colors.text.error,
     marginTop: 6,
     marginLeft: 4,
   },
