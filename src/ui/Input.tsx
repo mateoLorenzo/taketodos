@@ -1,5 +1,4 @@
 import colors from "@/src/theme/colors";
-import { Text } from "@/src/ui";
 import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import {
@@ -10,6 +9,7 @@ import {
   View,
   ViewStyle,
 } from "react-native";
+import { AppText as Text } from "./Text";
 
 interface InputProps extends TextInputProps {
   label: string;
