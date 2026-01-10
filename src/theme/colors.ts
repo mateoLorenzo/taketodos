@@ -25,8 +25,12 @@ const colors = {
   button: {
     primaryBackground: "#111111",
     primaryText: "#F3F3F3",
-    secondaryBackground: "#DD2B53",
-    secondaryText: "#DD2B53",
+    danger: "#DD2B53",
+  },
+  checkbox: {
+    background: "#111111",
+    border: "#D1D5DB",
+    check: "#F3F3F3",
   },
 };
 
